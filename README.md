@@ -4,13 +4,14 @@
 
 ## 현재 상태 (2026-11-19)
 
-- **공개 베타 운영 종료.** 2026-11-04 ~ 11-17에 `https://4evr0.duckdns.org`로 공개 베타를 운영했고,
-  비용 때문에 AWS 리소스(베타 앱 EC2·RDS·모니터링·GraphDB·Airflow EC2, S3, ECR)를 정리하기로 했다.
+- **공개 베타 운영 종료.** 2026-11-04에 AWS에 배포해 점검했고, 비용을 고려해 2026-11-13 ~ 11-17에
+  `https://4evr0.duckdns.org`로 공개 베타를 운영했다. 이후 비용 때문에 AWS 리소스
+  (베타 앱 EC2·RDS·모니터링·GraphDB·Airflow EC2, S3, ECR)를 정리하기로 했다.
   EC2는 모두 중지되어 지금은 접속할 수 없다.
 - **데이터는 팀 로컬 백업으로 보관.** 베타 RDS 전체(질문·답변 원문, 답변 메타데이터, 릴리스, 피드백, 의견),
   모니터링(Prometheus·Grafana·Loki·MLflow), S3 원본, Neo4j 덤프, Airflow 기록을 정리 직전에 내려받았다.
   질문 원문이 포함되어 있어 외부 공유 금지.
-- 베타 기간 응답: `turn_events` 568건(점검 트래픽 포함), 수집 원문 `turn_records` 192건.
+- 베타 DB 누적 기록(11-04 배포 이후, 점검 트래픽 포함): `turn_events` 568건, 수집 원문 `turn_records` 192건.
 - 다시 운영하려면: 인프라는 `Terraform_Infra`, 앱 배포는 [배포 가이드](deploy/README.md)와 Terraform_Infra
   `docs/beta-runtime-deployment.md`(실제 배포 기록), DB는 백업 덤프를 `pg_restore`로 복원한다.
 
